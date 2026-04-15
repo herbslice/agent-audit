@@ -17,7 +17,7 @@ coordinator:
   Cache read:         250,000
   Cache write:         40,000
   Total tokens:       508,000
-  Models: {'openai-codex/gpt-5.4': 12}
+  Models: {'workhorse-model': 12}
 
 research-agent:
   Sessions: 9
@@ -26,14 +26,14 @@ research-agent:
   Cache read:         120,000
   Cache write:         55,000
   Total tokens:       755,000
-  Models: {'openai-codex/gpt-5.4': 9}
+  Models: {'flagship-model': 9}
 
 ======================================
 === 3. MODEL CONFIGURATION
 ======================================
 
 DEFAULT MODEL:
-  "openai-codex/gpt-5.4"
+  "workhorse-model"
 
 KEY SETTINGS:
   memorySearch.enabled: True

@@ -1,8 +1,13 @@
 # Agent Performance & Personality Audit Guide
 
-A step-by-step guide for AI agents to audit their own (or a sibling agent's) OpenClaw configuration, personality files, and token efficiency.
+A step-by-step guide for AI agents to audit their own (or a sibling agent's) OpenClaw configuration, personality files, token efficiency, and workspace health.
 
 Platform target: primarily macOS, with many checks also applicable on Linux.
+
+For remote SSH-based token, model-tier, and provider audits, also use:
+- `references/remote-usage-audit.md`
+- `references/model-tiers.md`
+- `references/self-hosted-providers.md`
 
 ---
 
@@ -21,8 +26,8 @@ Check that memory search is enabled and properly configured. This is the single 
 **What to check in `openclaw.json`:**
 ```
 agents.defaults.memorySearch.enabled         → should be true
-agents.defaults.memorySearch.provider        → "ollama" (if local LLM available) or "openai"
-agents.defaults.memorySearch.model           → "nomic-embed-text" (for Ollama) or equivalent
+agents.defaults.memorySearch.provider        → local or remote embedding provider appropriate to the deployment
+agents.defaults.memorySearch.model           → embedding model appropriate to that provider
 agents.defaults.memorySearch.query.hybrid.enabled → true
 agents.defaults.memorySearch.query.hybrid.mmr.enabled → true
 agents.defaults.memorySearch.query.hybrid.temporalDecay.enabled → true
@@ -32,13 +37,10 @@ agents.defaults.memorySearch.cache.enabled   → true
 
 **Why it matters:** Without memory search, agents lose all context between sessions. Without temporal decay, old memories get equal weight to recent ones (causes fixation/rumination). Without MMR (Maximal Marginal Relevance), retrieved memories are redundant instead of diverse.
 
-**If Ollama is not installed:**
-```bash
-# Check if Ollama is running
-curl -s http://localhost:11434/api/tags | python3 -m json.tool
-# If not installed, see https://ollama.com for macOS install
-# Then: ollama pull nomic-embed-text
-```
+**If the configured embedding provider is unavailable:**
+- verify the local or remote embedding service is running
+- verify the configured embedding model exists
+- verify the configured endpoint and provider type are correct
 
 ### 1.3 Hooks
 ```
@@ -83,9 +85,9 @@ for name, acfg in agents.items():
 ```
 
 **What to evaluate:**
-- Is each agent on an appropriate model for its workload? (Heavy reasoning → Opus/GPT-5; routine tasks → Sonnet/Haiku)
+- Is each agent on an appropriate model tier for its workload?
 - Are fallback models configured? (If primary provider goes down, what happens?)
-- Is there unnecessary spend? (An agent doing simple tasks on Opus is wasting money)
+- Is there unnecessary spend from an overpowered model tier?
 
 ---
 

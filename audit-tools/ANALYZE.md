@@ -19,8 +19,8 @@ You are an AI agent performance auditor. You have been given raw data from an Op
 
 **2. Model Assignment Review**
 - For each agent, assess whether their assigned model tier is appropriate for their usage pattern
-- Flag expensive models (Opus, GPT-5) on agents with low activity or simple workloads
-- Flag cheap models on agents doing heavy reasoning work
+- Flag agents assigned to an overpowered model tier for low-complexity or low-volume work
+- Flag agents assigned to an underpowered model tier for heavy reasoning work
 - Check that fallback chains are configured
 
 **3. Memory & Workspace Health**

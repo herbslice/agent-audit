@@ -1,17 +1,20 @@
 # agent-audit
 
-Portable audit tools and guidance for reviewing OpenClaw agents, workspaces, and fleet configuration.
+Portable audit tools and guidance for reviewing OpenClaw agents, workspaces, remote hosts, and fleet configuration.
 
 ## What this is
 
-This repo has two parts:
+This repo has three primary audit modes:
 
-1. `audit-tools/` — portable scripts and prompts for collecting and analyzing OpenClaw fleet data
-2. `agent-audit-guide.md` — a deeper guide for manual or agent-led audits of configuration, memory, personality files, and token efficiency
+1. **Workspace / agent audit** — review a single agent or workspace for configuration, memory, personality files, context efficiency, and workspace health
+2. **Same-host fleet audit** — compare multiple agents on the same OpenClaw host
+3. **Usage audit** — review token usage, model assignments, provider configuration, fallback resilience, and cost efficiency, either locally on the target host or over SSH
+
+Supporting materials live in `audit-tools/` and `references/`.
 
 ## Quick start
 
-### Fast fleet audit
+### Workspace / agent audit
 
 ```bash
 bash audit-tools/collect.sh > audit-data.txt
@@ -23,31 +26,54 @@ Then give these two files to your preferred LLM:
 
 Ask it to produce the audit report.
 
-### Deeper manual audit
-
-Read and follow:
+For a deeper manual review, read:
 - `agent-audit-guide.md`
 
-Use this when you want a more opinionated, detailed review of a specific agent or workspace.
+### Usage audit
+
+If you are auditing your own machine, run:
+
+```bash
+bash audit-tools/collect-usage.sh
+```
+
+If you are auditing a remote machine over SSH, run:
+
+```bash
+source .env 2>/dev/null || true
+ssh -i "${AUDIT_SSH_KEY:-~/.ssh/your_audit_key}" ${AUDIT_SSH_USER:+${AUDIT_SSH_USER}@}${AUDIT_SSH_HOST:-<host>} 'bash -s' < audit-tools/collect-usage.sh
+```
+
+Then use:
+- `references/remote-usage-audit.md`
+- `references/model-tiers.md`
+- `references/self-hosted-providers.md`
+
+Use this mode when the question is about token spend, model tiers, fallback configuration, provider setup, or cost optimization.
 
 ## Repo structure
 
 - `README.md` — project overview and usage
-- `agent-audit-guide.md` — manual audit framework
-- `audit-tools/collect.sh` — data collector
-- `audit-tools/ANALYZE.md` — analysis prompt
+- `agent-audit-guide.md` — manual workspace/agent audit framework
+- `audit-tools/collect.sh` — local or same-host collector
+- `audit-tools/collect-usage.sh` — remote usage/config collector
+- `audit-tools/ANALYZE.md` — analysis prompt for collected audit data
 - `audit-tools/README.md` — audit-tools usage notes
+- `references/` — supporting references for usage, model/provider review, and self-hosted inference
+- `.env.example` — optional environment variables for remote SSH audits
 - `examples/` — sample inputs and outputs
 
 ## What it checks
 
 - token usage by agent
 - model assignments and fallbacks
+- provider configuration and resilience
 - memory search and hook configuration
 - workspace and memory health
 - SOUL.md and personality-file completeness
 - context overhead and file bloat
 - large workspaces and oversized files
+- self-hosted provider fit and stability considerations
 
 ## Platform support
 
@@ -62,10 +88,11 @@ Use this when you want a more opinionated, detailed review of a specific agent o
 
 ## Recommended workflow
 
-1. run `collect.sh`
-2. feed the output and `ANALYZE.md` to an LLM
-3. review the report
-4. use `agent-audit-guide.md` for deeper follow-up and remediation
+1. choose the audit mode
+2. collect the relevant data
+3. feed collected data and supporting references to an LLM if needed
+4. review the report
+5. use `agent-audit-guide.md` or the remote-usage references for deeper remediation
 
 ## Notes
 

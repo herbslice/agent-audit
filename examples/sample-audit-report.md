@@ -11,7 +11,7 @@ The fleet is broadly healthy, with memory search and compaction configured corre
 - Likely optimization target: cache efficiency and memory/context trimming for `research-agent`
 
 ## 2. Model Assignments
-- Default model: `openai-codex/gpt-5.4`
+- Default model: `workhorse-model`
 - No obvious model mismatch in the sample
 
 ## 3. Memory & Workspace Health
