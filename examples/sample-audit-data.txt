@@ -1,0 +1,57 @@
+======================================
+=== SYSTEM INFO
+======================================
+
+Hostname: demo-host
+OS: Linux 6.x x86_64
+Date: 2026-04-14 23:00:00 UTC
+
+======================================
+=== 1. TOKEN USAGE BY AGENT
+======================================
+
+coordinator:
+  Sessions: 12
+  Input tokens:       420,000
+  Output tokens:       88,000
+  Cache read:         250,000
+  Cache write:         40,000
+  Total tokens:       508,000
+  Models: {'openai-codex/gpt-5.4': 12}
+
+research-agent:
+  Sessions: 9
+  Input tokens:       615,000
+  Output tokens:      140,000
+  Cache read:         120,000
+  Cache write:         55,000
+  Total tokens:       755,000
+  Models: {'openai-codex/gpt-5.4': 9}
+
+======================================
+=== 3. MODEL CONFIGURATION
+======================================
+
+DEFAULT MODEL:
+  "openai-codex/gpt-5.4"
+
+KEY SETTINGS:
+  memorySearch.enabled: True
+  memorySearch.provider: ollama
+  memorySearch.temporalDecay: True
+  compaction: safeguard
+  contextPruning: cache-ttl
+  heartbeat: 1h
+
+======================================
+=== 4. WORKSPACE & MEMORY HEALTH
+======================================
+
+=== workspace ===
+  ✓ SOUL.md (42 lines, 1800 bytes)
+  ✓ IDENTITY.md (8 lines, 420 bytes)
+  ✓ USER.md (10 lines, 310 bytes)
+  ✓ MEMORY.md (96 lines, 4200 bytes)
+  memory/: 18 files, 220K
+
+Collection complete: 2026-04-14 23:05:00 UTC
